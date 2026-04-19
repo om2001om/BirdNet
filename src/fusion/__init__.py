@@ -1,0 +1,1 @@
+"""Fusion risk model module."""

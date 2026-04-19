@@ -1,0 +1,1 @@
+"""Temporal bird activity module."""

@@ -1,0 +1,50 @@
+project:
+  name: Multi-Modal Bird Strike Risk Prediction System
+  random_seed: 42
+
+paths:
+  bird_archive: "../Multi-Modal Bird Strike Risk Prediction System using Vision + Temporal Data/archive.zip"
+  weather_archive: "../Multi-Modal Bird Strike Risk Prediction System using Vision + Temporal Data/metostat-weather-data.zip"
+  ebird_archive: "../Multi-Modal Bird Strike Risk Prediction System using Vision + Temporal Data/eBird Indian Birds Observations.zip"
+  bird_train_dir: "data/bird_train"
+  weather_csv: "data/weather/weather_sample.csv"
+  ebird_csv: "data/ebird/ebird_sample.csv"
+  fusion_model: "models/fusion/fusion_model.joblib"
+  vision_classifier: "models/vision/bird_classifier.pt"
+
+data_prep:
+  max_classes: 12
+  max_images_per_class: 25
+  weather_rows: 75000
+  ebird_rows: 100000
+
+vision:
+  yolo_model: "yolov8n.pt"
+  confidence_threshold: 0.25
+  image_size: 640
+
+fusion:
+  use_trained_model_if_available: true
+  weights:
+    bird_count: 0.45
+    wind_speed: 0.18
+    temporal_score: 0.27
+    precipitation: 0.05
+    visibility_proxy: 0.05
+  normalization:
+    bird_count_max: 20
+    wind_speed_max: 60
+    precipitation_max: 50
+  thresholds:
+    medium: 0.35
+    high: 0.70
+
+api:
+  host: "127.0.0.1"
+  port: 8000
+
+simulation:
+  default_latitude: 19.0896
+  default_longitude: 72.8656
+  default_location_name: "Mumbai Airport"
+  frame_interval_seconds: 1.0
